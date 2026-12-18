@@ -27,7 +27,7 @@ class Tests(unittest.TestCase):
             parts.append(ev)
             skipped += sk
         merged = z.merge(parts)
-        self.assertEqual([e[1] for e in merged], ["auth.log", "auth.log", "access.log", "app.log", "access.log"])
+        self.assertEqual([e[1] for e in merged], ["auth.log", "auth.log", "access.log", "access.log", "app.log"])
         self.assertEqual(skipped, 1)
         self.assertEqual(merged, sorted(merged, key=lambda e: (e[0], e[1])))
 
